@@ -1,0 +1,45 @@
+#include <fstream>
+#include <iostream>
+#include <string>
+
+void readFile(const std::string& filename) {
+    std::ifstream inputFile(filename);
+    if (inputFile.is_open()) {
+        std::string line;
+        while (std::getline(inputFile, line)) {
+            std::cout << line << std::endl;
+        }
+        inputFile.close();
+    } else {
+        std::cerr << "Error: Unable to open file for reading." << std::endl;
+    }
+}
+// Open file for writing (overwrites)
+#include <fstream>
+#include <iostream>
+#include <string>
+
+void writeFile(const std::string& filename, const std::string& data) {
+    std::ofstream outputFile(filename); 
+
+    if (outputFile.is_open()) {
+        outputFile << data << std::endl;
+        outputFile.close(); // Close the file
+    } else {
+        std::cerr << "Error: Unable to open file for writing." << std::endl;
+    }
+}
+ // Append data
+#include <fstream>
+#include <iostream>
+#include <string>
+
+void appendToFile(const std::string& filename, const std::string& data) {
+    std::ofstream outputFile(filename, std::ios::app); 
+    if (outputFile.is_open()) {
+        outputFile << data << std::endl; 
+        outputFile.close(); 
+    } else {
+        std::cerr << "Error: Unable to open file for appending." << std::endl;
+    }
+}
